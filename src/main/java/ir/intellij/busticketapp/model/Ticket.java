@@ -1,6 +1,4 @@
 package ir.intellij.busticketapp.model;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
