@@ -1,4 +1,5 @@
 package ir.intellij.busticketapp.model;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -26,5 +27,8 @@ public class Ticket {
     private LocalTime departureTime;
     private String tripId;
     private String ticketId;
+
+    @ManyToOne
+    private User user;
 
 }
