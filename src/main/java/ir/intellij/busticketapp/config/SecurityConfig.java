@@ -26,7 +26,10 @@ public class SecurityConfig {
                         .requestMatchers("/tickets/**").hasRole("USER")
                         .anyRequest().authenticated()
                 )
-                .formLogin(Customizer.withDefaults())
+                .formLogin(form -> form
+                        .defaultSuccessUrl("/home", true)
+                        .failureUrl("/login?loginError")
+                )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
