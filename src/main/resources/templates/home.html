@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Online Ticket Search</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #023907;
+            --secondary: #074f17;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: #fff;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        .search-card {
+            background-color: var(--secondary);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        .btn-search {
+            background-color: var(--primary-dark);
+            color: #fff;
+            padding: 10px 22px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .btn-search:hover {
+            background-color: #046c1f;
+            color: #fff;
+        }
+
+        .muted {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        @media (max-width: 576px) {
+            .search-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="col-12 col-md-6 search-card">
+        <h3 class="text-center mb-3">Online Ticket Search</h3>
+        <p class="text-center muted">Find available bus trips between cities — choose origin, destination and travel
+            date.</p>
+
+        <form>
+            <div class="mb-3">
+                <label for="origin" class="form-label">Origin</label>
+                <select id="origin" class="form-select" aria-label="Select origin city">
+                    <option value="TEHRAN">Tehran</option>
+                    <option value="SHIRAZ">Shiraz</option>
+                    <option value="TABRIZ">Tabriz</option>
+                    <option value="ISFAHAN">Isfahan</option>
+                    <option value="MASHHAD">Mashhad</option>
+                    <option value="KERMAN">Kerman</option>
+                    <option value="RASHT">Rasht</option>
+                    <option value="SARI">Sari</option>
+                    <option value="GORGAN">Gorgan</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="destination" class="form-label">Destination</label>
+                <select id="destination" class="form-select" aria-label="Select destination city">
+                    <option value="TEHRAN">Tehran</option>
+                    <option value="SHIRAZ">Shiraz</option>
+                    <option value="TABRIZ">Tabriz</option>
+                    <option value="ISFAHAN">Isfahan</option>
+                    <option value="MASHHAD">Mashhad</option>
+                    <option value="KERMAN">Kerman</option>
+                    <option value="RASHT">Rasht</option>
+                    <option value="SARI">Sari</option>
+                    <option value="GORGAN">Gorgan</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="date" class="form-label">Travel Date</label>
+                <input type="date" id="date" class="form-control" aria-label="Travel date"/>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-search">Search Online</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
