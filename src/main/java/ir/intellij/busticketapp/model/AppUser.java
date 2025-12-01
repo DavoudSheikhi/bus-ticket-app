@@ -3,6 +3,8 @@ package ir.intellij.busticketapp.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "users")
 @Setter
@@ -19,5 +21,8 @@ public class AppUser {
     private String password;
     private String role;
     private boolean enabled;
+
+    @OneToMany(mappedBy = "appUser")
+    private List<SoldTicket> soldTickets;
 
 }
