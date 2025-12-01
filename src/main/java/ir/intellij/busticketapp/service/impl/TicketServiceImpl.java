@@ -1,15 +1,20 @@
 package ir.intellij.busticketapp.service.impl;
 
+import ir.intellij.busticketapp.dto.PurchaseTicketRequest;
 import ir.intellij.busticketapp.dto.TicketDtoResp;
 import ir.intellij.busticketapp.dto.TicketSearchReq;
 import ir.intellij.busticketapp.model.City;
+import ir.intellij.busticketapp.model.Gender;
+import ir.intellij.busticketapp.model.SoldTicket;
 import ir.intellij.busticketapp.model.Ticket;
 import ir.intellij.busticketapp.repository.TicketRepository;
 import ir.intellij.busticketapp.service.TicketService;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Service
@@ -47,4 +52,19 @@ public class TicketServiceImpl implements TicketService {
                 )
                 .toList();
     }
+
+    @Override
+    public Ticket findTicketByTripId(PurchaseTicketRequest purchaseTicketRequest) {
+//        ToDo double Validation for purchaseTicketRequest....
+        return ticketRepository.findTicketByTripId(purchaseTicketRequest.tripId());
+    }
+
+    @Override
+    public Ticket saveTicket(Ticket ticket) {
+        return ticketRepository.save(ticket);
+    }
+
+
+
+
 }
