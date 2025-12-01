@@ -67,7 +67,7 @@
                 <td th:text="${t.tripId}"></td>
                 <td th:text="${t.departureTime}"></td>
                 <td colspan="3">
-                    <form action="/buy" method="post">
+                    <form action="/passenger-details" method="post">
                         <input type="hidden" th:name="tripId" th:value="${t.tripId}">
                         <button type="submit" class="btn btn-success btn-sm">Buy</button>
                     </form>

@@ -64,7 +64,7 @@
         <form action="/tickets" method="GET">
             <div class="mb-3">
                 <label for="origin" class="form-label">Origin</label>
-                <select id="origin" name= "origin" class="form-select" aria-label="Select origin city">
+                <select id="origin" name= "origin" class="form-select" aria-label="Select origin city" required>
                     <option value="TEHRAN">Tehran</option>
                     <option value="SHIRAZ">Shiraz</option>
                     <option value="TABRIZ">Tabriz</option>
@@ -79,7 +79,7 @@
 
             <div class="mb-3">
                 <label for="destination" class="form-label">Destination</label>
-                <select id="destination" name="destination" class="form-select" aria-label="Select destination city">
+                <select id="destination" name="destination" class="form-select" aria-label="Select destination city" required>
                     <option value="TEHRAN">Tehran</option>
                     <option value="SHIRAZ">Shiraz</option>
                     <option value="TABRIZ">Tabriz</option>
@@ -94,7 +94,7 @@
 
             <div class="mb-3">
                 <label for="travelDate" class="form-label">Travel Date</label>
-                <input type="date" id="travelDate" name="travelDate" class="form-control" aria-label="Travel date"/>
+                <input type="date" id="travelDate" name="travelDate" class="form-control" aria-label="Travel date" required/>
             </div>
 
             <div class="text-center">
