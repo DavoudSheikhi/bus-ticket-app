@@ -28,7 +28,7 @@ public class Ticket {
     private String tripId;
     private String ticketId;
 
-    @ManyToOne
-    private User user;
+//    @ManyToOne
+//    private User user;
 
 }
