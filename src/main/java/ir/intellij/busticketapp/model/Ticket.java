@@ -16,9 +16,9 @@ public class Ticket {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String passengerName;
-    @Enumerated(EnumType.STRING)
-    private Gender gender;
+//    private String passengerName;
+//    @Enumerated(EnumType.STRING)
+//    private Gender gender;
     @Enumerated(EnumType.STRING)
     private City origin;
     @Enumerated(EnumType.STRING)
@@ -26,7 +26,7 @@ public class Ticket {
     private LocalDate travelDate;
     private LocalTime departureTime;
     private String tripId;
-    private String ticketId;
+//    private String ticketId;
 
 //    @ManyToOne
 //    private User user;
