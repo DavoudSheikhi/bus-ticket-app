@@ -1,0 +1,46 @@
+package ir.intellij.busticketapp.service.impl;
+
+import ir.intellij.busticketapp.model.AppUser;
+import ir.intellij.busticketapp.model.Gender;
+import ir.intellij.busticketapp.model.SoldTicket;
+import ir.intellij.busticketapp.model.Ticket;
+import ir.intellij.busticketapp.repository.SoldTicketRepository;
+import ir.intellij.busticketapp.service.SoldTicketService;
+import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+@Service
+@RequiredArgsConstructor
+public class SoldTicketServiceImpl implements SoldTicketService {
+    private final SoldTicketRepository soldTicketRepository;
+
+    @Override
+    public SoldTicket save(SoldTicket soldTicket) {
+        return soldTicketRepository.save(soldTicket);
+    }
+
+    public static String generateTicketCode() {
+        String date = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE);
+        String random = RandomStringUtils.randomAlphanumeric(5).toUpperCase();
+        return "TICKET-" + date + "-" + random;
+    }
+
+    @Override
+    public SoldTicket ticketToSoldTicket(Ticket ticket, String passengerName, Gender gender, AppUser appUser) {
+        return SoldTicket.builder()
+                .ticketId(generateTicketCode())
+                .passengerName(passengerName)
+                .gender(gender)
+                .origin(ticket.getOrigin())
+                .destination(ticket.getDestination())
+                .travelDate(ticket.getTravelDate())
+                .departureTime(ticket.getDepartureTime())
+                .tripId(ticket.getTripId())
+                .appUser(appUser)
+                .build();
+    }
+}
