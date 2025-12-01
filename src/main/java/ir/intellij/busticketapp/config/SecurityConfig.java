@@ -23,12 +23,15 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(auth -> auth
                         .requestMatchers("/tickets/**").hasRole("USER")
+                        .requestMatchers("/confirm-details/**").hasRole("USER")
+                        .requestMatchers("/passenger-details/**").hasRole("USER")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .defaultSuccessUrl("/home", true)
                         .failureUrl("/login?loginError")
                 )
+                .csrf(c -> c.disable())
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
