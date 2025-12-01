@@ -44,14 +44,14 @@
             <thead>
             <tr>
                 <th class="text-start" colspan="3">Route:
-                    <p class="text-start" colspan="3"
+                    <p class="text-start"
                        th:text="${tickets[0].origin} + ' → ' + ${tickets[0].destination}"></p>
                 </th>
 
             </tr>
             <tr>
                 <th class="text-start" colspan="3">Travel Date:
-                    <p class="text-start" colspan="3" th:text="${tickets[0].travelDate}"></p>
+                    <p class="text-start" th:text="${tickets[0].travelDate}"></p>
                 </th>
 
             </tr>
@@ -67,7 +67,7 @@
                 <td th:text="${t.tripId}"></td>
                 <td th:text="${t.departureTime}"></td>
                 <td colspan="3">
-                    <form th:action="@{/buy}" method="post">
+                    <form action="/buy" method="post">
                         <input type="hidden" th:name="tripId" th:value="${t.tripId}">
                         <button type="submit" class="btn btn-success btn-sm">Buy</button>
                     </form>
