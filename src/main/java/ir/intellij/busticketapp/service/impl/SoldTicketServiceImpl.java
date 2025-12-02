@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -43,4 +45,10 @@ public class SoldTicketServiceImpl implements SoldTicketService {
                 .appUser(appUser)
                 .build();
     }
+
+    @Override
+    public List<SoldTicket> findByAppUserId(Long appUserId) {
+        return soldTicketRepository.findByAppUserId(appUserId);
+    }
+
 }
