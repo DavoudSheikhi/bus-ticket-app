@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Purchased Tickets</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-dark: #023907;
+            --secondary: #074f17;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: #fff;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        .table-card {
+            background-color: var(--secondary);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .btn-view {
+            background-color: var(--primary-dark);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            border: none;
+        }
+
+        .btn-view:hover {
+            background-color: #046c1f;
+            color: #fff;
+        }
+
+        th {
+            color: #d8ffd8;
+            font-weight: 600;
+        }
+
+        td {
+            color: #ffffff;
+        }
+
+        .table > :not(caption) > * > * {
+            background-color: transparent !important;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Purchased Tickets</h2>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table table-hover table-borderless align-middle text-center">
+                <thead>
+                <tr>
+                    <th>Travel Date</th>
+                    <th>Ticket ID</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="ticket : ${soldTickets}">
+                    <td th:text="${ticket.date}"></td>
+                    <td th:text="${ticket.ticketId}"></td>
+
+                    <td>
+                        <a th:href="@{'/purchased-tickets/view/' + ${ticket.ticketId}}" class="btn btn-view">
+                            View Ticket
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
