@@ -25,6 +25,7 @@ public class SecurityConfig {
                         .requestMatchers("/tickets/**").hasRole("USER")
                         .requestMatchers("/confirm-details/**").hasRole("USER")
                         .requestMatchers("/passenger-details/**").hasRole("USER")
+                        .requestMatchers("/purchased-tickets/**").hasRole("USER")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
