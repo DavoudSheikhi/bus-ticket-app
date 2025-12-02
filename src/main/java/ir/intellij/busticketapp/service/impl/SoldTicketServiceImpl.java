@@ -1,5 +1,6 @@
 package ir.intellij.busticketapp.service.impl;
 
+import ir.intellij.busticketapp.dto.CancelTicketDto;
 import ir.intellij.busticketapp.dto.SoldTicketRespDto;
 import ir.intellij.busticketapp.dto.TotalInfoTicket;
 import ir.intellij.busticketapp.model.AppUser;
@@ -80,7 +81,14 @@ public class SoldTicketServiceImpl implements SoldTicketService {
     }
 
     @Override
-    public SoldTicket deleteSoldTicketByTicketId(String ticketId) {
-        return soldTicketRepository.deleteSoldTicketByTicketId(ticketId);
+    public void deleteSoldTicket(SoldTicket soldTicket) {
+        soldTicketRepository.delete(soldTicket);
+    }
+
+    @Override
+    public CancelTicketDto soldTicketToCancelTicketDto(SoldTicket soldTicket) {
+        return new CancelTicketDto(soldTicket.getPassengerName(),
+                soldTicket.getGender(),
+                soldTicket.getTicketId());
     }
 }

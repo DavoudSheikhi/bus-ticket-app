@@ -1,5 +1,6 @@
 package ir.intellij.busticketapp.service;
 
+import ir.intellij.busticketapp.dto.CancelTicketDto;
 import ir.intellij.busticketapp.dto.SoldTicketRespDto;
 import ir.intellij.busticketapp.dto.TotalInfoTicket;
 import ir.intellij.busticketapp.model.AppUser;
@@ -23,5 +24,7 @@ public interface SoldTicketService {
 
     TotalInfoTicket soldTicketToTotalInfoTicket(SoldTicket soldTicket);
 
-    SoldTicket deleteSoldTicketByTicketId(String ticketId);
+    void deleteSoldTicket(SoldTicket soldTicket);
+
+    CancelTicketDto soldTicketToCancelTicketDto(SoldTicket soldTicket);
 }
