@@ -10,5 +10,4 @@ public interface SoldTicketRepository extends JpaRepository<SoldTicket, Long> {
 
     SoldTicket findSoldTicketByTicketId(String ticketId);
 
-    SoldTicket deleteSoldTicketByTicketId(String ticketId);
 }
