@@ -35,7 +35,7 @@
 <div class="success-box">
 
 
-    <span th:text="${gender == 'MALE' ? 'Mr.' : 'Ms.'}"></span>
+    <span th:text="${#strings.equalsIgnoreCase(gender, 'MALE') ? 'Mr.' : 'Ms.'}"></span>
     <span th:text="${fullName}"></span>,
     your ticket purchase was successful.
 
