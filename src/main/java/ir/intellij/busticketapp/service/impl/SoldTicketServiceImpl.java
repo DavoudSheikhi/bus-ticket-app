@@ -1,6 +1,7 @@
 package ir.intellij.busticketapp.service.impl;
 
 import ir.intellij.busticketapp.dto.SoldTicketRespDto;
+import ir.intellij.busticketapp.dto.TotalInfoTicket;
 import ir.intellij.busticketapp.model.AppUser;
 import ir.intellij.busticketapp.model.Gender;
 import ir.intellij.busticketapp.model.SoldTicket;
@@ -64,5 +65,17 @@ public class SoldTicketServiceImpl implements SoldTicketService {
     @Override
     public SoldTicket findByTicketId(String ticketId) {
         return soldTicketRepository.findSoldTicketByTicketId(ticketId);
+    }
+
+    @Override
+    public TotalInfoTicket soldTicketToTotalInfoTicket(SoldTicket soldTicket) {
+        return new TotalInfoTicket(soldTicket.getTicketId(),
+                soldTicket.getPassengerName(),
+                soldTicket.getGender(),
+                soldTicket.getOrigin(),
+                soldTicket.getDestination(),
+                soldTicket.getTravelDate(),
+                soldTicket.getDepartureTime(),
+                soldTicket.getTripId());
     }
 }
