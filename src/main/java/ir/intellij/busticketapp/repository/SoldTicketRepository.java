@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface SoldTicketRepository extends JpaRepository<SoldTicket, Long> {
     List<SoldTicket> findByAppUserId(Long appUserId);
+
+    SoldTicket findSoldTicketByTicketId(String ticketId);
 }
