@@ -1,5 +1,6 @@
 package ir.intellij.busticketapp.service;
 
+import ir.intellij.busticketapp.dto.SoldTicketRespDto;
 import ir.intellij.busticketapp.model.AppUser;
 import ir.intellij.busticketapp.model.Gender;
 import ir.intellij.busticketapp.model.SoldTicket;
@@ -14,4 +15,6 @@ public interface SoldTicketService {
     SoldTicket ticketToSoldTicket(Ticket ticket, String passengerName, Gender gender, AppUser appUser);
 
     List<SoldTicket> findByAppUserId(Long appUserId);
+
+    List<SoldTicketRespDto> soldTicketToRespDtoList(List<SoldTicket> soldTickets);
 }

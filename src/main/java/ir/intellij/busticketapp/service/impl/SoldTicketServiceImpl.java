@@ -1,5 +1,6 @@
 package ir.intellij.busticketapp.service.impl;
 
+import ir.intellij.busticketapp.dto.SoldTicketRespDto;
 import ir.intellij.busticketapp.model.AppUser;
 import ir.intellij.busticketapp.model.Gender;
 import ir.intellij.busticketapp.model.SoldTicket;
@@ -51,4 +52,12 @@ public class SoldTicketServiceImpl implements SoldTicketService {
         return soldTicketRepository.findByAppUserId(appUserId);
     }
 
+    @Override
+    public List<SoldTicketRespDto> soldTicketToRespDtoList(List<SoldTicket> soldTickets) {
+        return soldTickets.stream()
+                .map(soldTicket -> new SoldTicketRespDto(
+                        soldTicket.getTravelDate(),
+                        soldTicket.getTicketId())
+                ).toList();
+    }
 }
