@@ -17,4 +17,6 @@ public interface SoldTicketService {
     List<SoldTicket> findByAppUserId(Long appUserId);
 
     List<SoldTicketRespDto> soldTicketToRespDtoList(List<SoldTicket> soldTickets);
+
+    SoldTicket findByTicketId(String ticketId);
 }

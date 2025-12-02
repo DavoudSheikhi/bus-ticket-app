@@ -60,4 +60,9 @@ public class SoldTicketServiceImpl implements SoldTicketService {
                         soldTicket.getTicketId())
                 ).toList();
     }
+
+    @Override
+    public SoldTicket findByTicketId(String ticketId) {
+        return soldTicketRepository.findSoldTicketByTicketId(ticketId);
+    }
 }
