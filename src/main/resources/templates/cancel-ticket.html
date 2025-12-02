@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>Cancel Ticket</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f1e7;
+        }
+
+        .cancel-box {
+            background: linear-gradient(to bottom, #78c36e, #5baa52);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin: 40px auto;
+            width: 80%;
+            border-radius: 6px;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .ticket-id {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="cancel-box">
+
+
+    <span th:text="${#strings.equalsIgnoreCase(cancelTicketDto.gender(), 'MALE') ? 'Mr.' : 'Ms.'}"></span>
+    <span th:text="${cancelTicketDto.fullName()}"></span>,
+    your ticket canceled successfully.
+
+    <br>
+
+    <div class="ticket-id">
+        Ticket ID:
+        <span th:text="${cancelTicketDto.ticketId()}"></span>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="/home" class="btn"
+           style="background-color: #074f17; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none;">
+            Back to Home
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
