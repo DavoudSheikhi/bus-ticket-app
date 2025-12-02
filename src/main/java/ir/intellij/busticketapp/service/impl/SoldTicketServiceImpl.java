@@ -78,4 +78,9 @@ public class SoldTicketServiceImpl implements SoldTicketService {
                 soldTicket.getDepartureTime(),
                 soldTicket.getTripId());
     }
+
+    @Override
+    public SoldTicket deleteSoldTicketByTicketId(String ticketId) {
+        return soldTicketRepository.deleteSoldTicketByTicketId(ticketId);
+    }
 }

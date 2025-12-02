@@ -22,4 +22,6 @@ public interface SoldTicketService {
     SoldTicket findByTicketId(String ticketId);
 
     TotalInfoTicket soldTicketToTotalInfoTicket(SoldTicket soldTicket);
+
+    SoldTicket deleteSoldTicketByTicketId(String ticketId);
 }
